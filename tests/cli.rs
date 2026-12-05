@@ -101,7 +101,28 @@ fn language_requires_a_name_when_no_framework_is_selected() {
             !output.status.success(),
             "expected {language} without a name or framework to fail"
         );
+        let expected = match language {
+            "python" => "Debe indicar un nombre de proyecto para Python.",
+            "javascript" => "Debe indicar un nombre de proyecto para JavaScript.",
+            _ => unreachable!(),
+        };
+        assert_eq!(String::from_utf8_lossy(&output.stderr).trim(), expected);
     }
+}
+
+#[test]
+fn language_rejects_base_name_and_framework_together() {
+    let python = run_initru(&["python", "Base", "django", "Site"]);
+    assert_eq!(
+        String::from_utf8_lossy(&python.stderr).trim(),
+        "No combine un nombre de proyecto con un framework de Python."
+    );
+
+    let javascript = run_initru(&["javascript", "Base", "react", "App"]);
+    assert_eq!(
+        String::from_utf8_lossy(&javascript.stderr).trim(),
+        "No combine un nombre de proyecto con un framework de JavaScript."
+    );
 }
 
 #[test]

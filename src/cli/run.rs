@@ -11,28 +11,48 @@ pub(super) fn run() {
 
     let result: Result<(), InitError> = match cli.command {
         Some(Commands::C { name }) => make::c(&name, cli.git),
-        Some(Commands::Python { name, framework }) => match (name, framework) {
-            (Some(name), None) => make::python(&name, cli.git),
-            (None, Some(PythonFramework::Django { name })) => make::django(&name, cli.git),
-            (None, None) => Err(InitError::Validation(
-                "Debe indicar un nombre de proyecto para Python.".to_string(),
-            )),
-            (Some(_), Some(_)) => Err(InitError::Validation(
-                "No combine un nombre de proyecto con un framework de Python.".to_string(),
-            )),
-        },
+        Some(Commands::Python {
+            name: Some(name),
+            framework: None,
+        }) => make::python(&name, cli.git),
+        Some(Commands::Python {
+            name: None,
+            framework: Some(PythonFramework::Django { name }),
+        }) => make::django(&name, cli.git),
+        Some(Commands::Python {
+            name: None,
+            framework: None,
+        }) => Err(InitError::Validation(
+            "Debe indicar un nombre de proyecto para Python.".to_string(),
+        )),
+        Some(Commands::Python {
+            name: Some(_),
+            framework: Some(_),
+        }) => Err(InitError::Validation(
+            "No combine un nombre de proyecto con un framework de Python.".to_string(),
+        )),
         Some(Commands::Bash { name }) => make::bash(&name, cli.git),
         Some(Commands::Rust { name }) => make::rust(&name, cli.git),
-        Some(Commands::Javascript { name, framework }) => match (name, framework) {
-            (Some(name), None) => make::javascript(&name, cli.git),
-            (None, Some(JavascriptFramework::React { name })) => make::react(&name, cli.git),
-            (None, None) => Err(InitError::Validation(
-                "Debe indicar un nombre de proyecto para JavaScript.".to_string(),
-            )),
-            (Some(_), Some(_)) => Err(InitError::Validation(
-                "No combine un nombre de proyecto con un framework de JavaScript.".to_string(),
-            )),
-        },
+        Some(Commands::Javascript {
+            name: Some(name),
+            framework: None,
+        }) => make::javascript(&name, cli.git),
+        Some(Commands::Javascript {
+            name: None,
+            framework: Some(JavascriptFramework::React { name }),
+        }) => make::react(&name, cli.git),
+        Some(Commands::Javascript {
+            name: None,
+            framework: None,
+        }) => Err(InitError::Validation(
+            "Debe indicar un nombre de proyecto para JavaScript.".to_string(),
+        )),
+        Some(Commands::Javascript {
+            name: Some(_),
+            framework: Some(_),
+        }) => Err(InitError::Validation(
+            "No combine un nombre de proyecto con un framework de JavaScript.".to_string(),
+        )),
         Some(Commands::Typescript { name }) => make::typescript(&name, cli.git),
         Some(Commands::Golang { name }) => make::golang(&name, cli.git),
 
