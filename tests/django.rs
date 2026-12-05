@@ -93,7 +93,13 @@ fn django_creates_named_root_and_invokes_startproject_in_place() {
     fs::create_dir_all(&bin_dir).expect("bin directory should be created");
     stub_python(&bin_dir);
 
-    let output = run_initru(&["django", "BlogSite"], &bin_dir, temp.path(), &calls, None);
+    let output = run_initru(
+        &["python", "django", "BlogSite"],
+        &bin_dir,
+        temp.path(),
+        &calls,
+        None,
+    );
 
     assert!(
         output.status.success(),
@@ -120,7 +126,13 @@ fn django_rejects_invalid_module_name() {
     fs::create_dir_all(&bin_dir).expect("bin directory should be created");
     stub_python(&bin_dir);
 
-    let output = run_initru(&["django", "bad-name"], &bin_dir, temp.path(), &calls, None);
+    let output = run_initru(
+        &["python", "django", "bad-name"],
+        &bin_dir,
+        temp.path(),
+        &calls,
+        None,
+    );
 
     assert_eq!(output.status.code(), Some(1));
     assert!(
@@ -139,7 +151,13 @@ fn django_rejects_python_keyword() {
     fs::create_dir_all(&bin_dir).expect("bin directory should be created");
     stub_python(&bin_dir);
 
-    let output = run_initru(&["django", "class"], &bin_dir, temp.path(), &calls, None);
+    let output = run_initru(
+        &["python", "django", "class"],
+        &bin_dir,
+        temp.path(),
+        &calls,
+        None,
+    );
 
     assert_eq!(output.status.code(), Some(1));
     assert!(!temp.path().join("class").exists());
@@ -154,7 +172,13 @@ fn django_rejects_package_name_that_shadows_django() {
     fs::create_dir_all(&bin_dir).expect("bin directory should be created");
     stub_python(&bin_dir);
 
-    let output = run_initru(&["django", "django"], &bin_dir, temp.path(), &calls, None);
+    let output = run_initru(
+        &["python", "django", "django"],
+        &bin_dir,
+        temp.path(),
+        &calls,
+        None,
+    );
 
     assert_eq!(output.status.code(), Some(1));
     assert!(!temp.path().join("django").exists());
@@ -176,7 +200,13 @@ fn django_refuses_existing_project_directory_without_overwriting_files() {
         .expect("existing requirements should be written");
     stub_python(&bin_dir);
 
-    let output = run_initru(&["django", "existing"], &bin_dir, temp.path(), &calls, None);
+    let output = run_initru(
+        &["python", "django", "existing"],
+        &bin_dir,
+        temp.path(),
+        &calls,
+        None,
+    );
 
     assert_eq!(output.status.code(), Some(1));
     assert_eq!(
@@ -199,7 +229,7 @@ fn django_stops_when_virtualenv_creation_fails() {
     stub_python(&bin_dir);
 
     let output = run_initru(
-        &["django", "failed_venv"],
+        &["python", "django", "failed_venv"],
         &bin_dir,
         temp.path(),
         &calls,
@@ -231,7 +261,7 @@ fn django_stops_when_install_fails() {
     stub_python(&bin_dir);
 
     let output = run_initru(
-        &["django", "failed_install"],
+        &["python", "django", "failed_install"],
         &bin_dir,
         temp.path(),
         &calls,
@@ -264,7 +294,7 @@ fn django_fails_when_git_initialization_fails() {
     stub_command(&bin_dir, "git", "exit 31");
 
     let output = run_initru(
-        &["-g", "django", "git_failure"],
+        &["-g", "python", "django", "git_failure"],
         &bin_dir,
         temp.path(),
         &calls,
@@ -293,7 +323,7 @@ fn django_returns_failure_when_startproject_fails() {
     stub_python(&bin_dir);
 
     let output = run_initru(
-        &["django", "failed_start"],
+        &["python", "django", "failed_start"],
         &bin_dir,
         temp.path(),
         &calls,
@@ -318,7 +348,7 @@ fn django_gitignore_is_optional_and_covers_generated_artifacts() {
     stub_command(&bin_dir, "git", "exit 0");
 
     let without_git = run_initru(
-        &["django", "without_git"],
+        &["python", "django", "without_git"],
         &bin_dir,
         temp.path(),
         &calls,
@@ -328,7 +358,7 @@ fn django_gitignore_is_optional_and_covers_generated_artifacts() {
     assert!(!temp.path().join("without_git/.gitignore").exists());
 
     let with_git = run_initru(
-        &["-g", "django", "with_git"],
+        &["-g", "python", "django", "with_git"],
         &bin_dir,
         temp.path(),
         &calls,
@@ -340,15 +370,4 @@ fn django_gitignore_is_optional_and_covers_generated_artifacts() {
     assert!(gitignore.lines().any(|line| line == ".venv/"));
     assert!(gitignore.lines().any(|line| line == "__pycache__/"));
     assert!(gitignore.lines().any(|line| line == "db.sqlite3"));
-}
-
-#[test]
-fn help_lists_the_django_command() {
-    let output = Command::new(env!("CARGO_BIN_EXE_InitRu"))
-        .arg("--help")
-        .output()
-        .expect("InitRu help should run");
-
-    assert!(output.status.success());
-    assert!(String::from_utf8_lossy(&output.stdout).contains("django"));
 }

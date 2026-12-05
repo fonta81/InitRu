@@ -13,6 +13,11 @@ fn help_lists_commands_and_aliases() {
 
     assert!(output.status.success());
     let stdout = String::from_utf8_lossy(&output.stdout);
+    let commands = stdout
+        .split("Commands:")
+        .nth(1)
+        .and_then(|section| section.split("Options:").next())
+        .expect("help should contain a command table");
     for expected in [
         "c",
         "python",
@@ -25,17 +30,76 @@ fn help_lists_commands_and_aliases() {
         "js",
         "typescript",
         "ty",
-        "react",
-        "rt",
         "golang",
         "go",
-        "django",
-        "dj",
         "-g",
     ] {
         assert!(
             stdout.contains(expected),
             "help should include {expected}: {stdout}"
+        );
+    }
+    for removed in ["react", "rt", "django", "dj"] {
+        assert!(
+            !commands
+                .lines()
+                .any(|line| line.split_whitespace().next() == Some(removed)),
+            "root command table should not include {removed}: {commands}"
+        );
+    }
+}
+
+#[test]
+fn framework_help_is_scoped_to_its_language() {
+    let python = run_initru(&["python", "--help"]);
+    assert!(python.status.success());
+    let python_help = String::from_utf8_lossy(&python.stdout);
+    assert!(python_help.contains("django"), "{python_help}");
+    assert!(python_help.contains("dj"), "{python_help}");
+    assert!(!python_help.contains("react"), "{python_help}");
+
+    let javascript = run_initru(&["javascript", "--help"]);
+    assert!(javascript.status.success());
+    let javascript_help = String::from_utf8_lossy(&javascript.stdout);
+    assert!(javascript_help.contains("react"), "{javascript_help}");
+    assert!(javascript_help.contains("rt"), "{javascript_help}");
+    assert!(!javascript_help.contains("django"), "{javascript_help}");
+}
+
+#[test]
+fn frameworks_are_rejected_under_the_wrong_language() {
+    for args in [
+        ["python", "react", "Demo"],
+        ["javascript", "django", "Demo"],
+    ] {
+        let output = run_initru(&args);
+        assert!(!output.status.success(), "expected {args:?} to be rejected");
+    }
+}
+
+#[test]
+fn legacy_framework_root_commands_are_rejected() {
+    for args in [["react", "--help"], ["django", "--help"]] {
+        let output = run_initru(&args);
+        assert!(
+            !output.status.success(),
+            "expected root command {args:?} to be rejected"
+        );
+        assert!(
+            String::from_utf8_lossy(&output.stderr).contains("unrecognized subcommand"),
+            "expected an unknown-subcommand error for {args:?}: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+}
+
+#[test]
+fn language_requires_a_name_when_no_framework_is_selected() {
+    for language in ["python", "javascript"] {
+        let output = run_initru(&[language]);
+        assert!(
+            !output.status.success(),
+            "expected {language} without a name or framework to fail"
         );
     }
 }
