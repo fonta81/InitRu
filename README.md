@@ -60,12 +60,10 @@ Usage: InitRu [OPTIONS] [COMMAND]
 Commands:
   c           Scaffold a C project
   python  Scaffold a Python project
-  django  Scaffold a Django project
   bash    Scaffold a Bash project
   rust    Scaffold a Rust project
   javascript  Scaffold a JavaScript project
   typescript  Scaffold a TypeScript project
-  react   Scaffold a React project (Vite)
   golang  Scaffold a Go project
   help    Print this message or the help of the given subcommand(s)
 
@@ -74,7 +72,8 @@ Options:
   -h, --help  Print help
 ```
 
-Command aliases: `c`, `py`, `sh`, `rs`, `js`, `ty`, `rt`, `go`, and `dj`.
+Command aliases: `c`, `py`, `sh`, `rs`, `js`, `ty`, and `go`.
+Framework aliases: `dj` for `python django` and `rt` for `javascript react`.
 
 ### Examples
 
@@ -130,7 +129,7 @@ Command aliases: `c`, `py`, `sh`, `rs`, `js`, `ty`, `rt`, `go`, and `dj`.
 
 11. **Create a React project:**
    ```bash
-   InitRu react my_app
+   InitRu javascript react my_app
    ```
 
 12. **Create a TypeScript project:**
@@ -140,29 +139,29 @@ Command aliases: `c`, `py`, `sh`, `rs`, `js`, `ty`, `rt`, `go`, and `dj`.
 
 13. **Create a React project with Git initialization:**
     ```bash
-    InitRu -g react my_app
+    InitRu -g javascript react my_app
     ```
 
 14. **Create a Django project:**
     ```bash
-    InitRu django my_site
+    InitRu python django my_site
     ```
 
 15. **Create a Django project with Git initialized:**
     ```bash
-    InitRu -g django my_site
+    InitRu -g python django my_site
     ```
 
 16. **Display help:**
     ```bash
     InitRu -h
     InitRu python -h
-    InitRu django -h
+    InitRu python django -h
     InitRu bash -h
     InitRu rust -h
     InitRu javascript -h
+    InitRu javascript react -h
     InitRu typescript -h
-    InitRu react -h
     InitRu golang -h
     ```
 
