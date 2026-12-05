@@ -10,10 +10,13 @@ pub(super) fn run() {
     let cli = Cli::parse();
 
     let result: Result<(), InitError> = match cli.command {
+
+    // commands of C
         Some(Commands::C {
              name 
             }) => make::c(&name, cli.git),
 
+    // commands of Python 
         Some(Commands::Python {
                 name: Some(name),
                 framework: None,
@@ -35,14 +38,17 @@ pub(super) fn run() {
                 "No combine un nombre de proyecto con un framework de Python.".to_string(),
             )),
 
+    // Commands of Bash 
         Some(Commands::Bash {
                 name 
             }) => make::bash(&name, cli.git),
 
+    // Commands of Rust 
         Some(Commands::Rust {
                 name 
             }) => make::rust(&name, cli.git),
 
+    // commands of Javascript 
         Some(Commands::Javascript {
                 name: Some(name),
                 framework: None,
@@ -64,10 +70,12 @@ pub(super) fn run() {
                 "No combine un nombre de proyecto con un framework de JavaScript.".to_string(),
             )),
 
+    // commands of Typescript 
         Some(Commands::Typescript {
             name 
             }) => make::typescript(&name, cli.git),
 
+    // commands of Golang 
         Some(Commands::Golang {
             name 
             }) => make::golang(&name, cli.git),
