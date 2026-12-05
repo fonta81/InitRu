@@ -1,3 +1,5 @@
+use super::frameworks::{JavascriptFramework, PythonFramework};
+
 #[derive(clap::Subcommand)]
 pub(super) enum Commands {
     C {
@@ -6,7 +8,9 @@ pub(super) enum Commands {
 
     #[command(visible_alias = "py")]
     Python {
-        name: String,
+        name: Option<String>,
+        #[command(subcommand)]
+        framework: Option<PythonFramework>,
     },
 
     #[command(visible_alias = "sh")]
@@ -21,7 +25,9 @@ pub(super) enum Commands {
 
     #[command(visible_alias = "js")]
     Javascript {
-        name: String,
+        name: Option<String>,
+        #[command(subcommand)]
+        framework: Option<JavascriptFramework>,
     },
 
     #[command(visible_alias = "ty")]
@@ -29,18 +35,8 @@ pub(super) enum Commands {
         name: String,
     },
 
-    #[command(visible_alias = "rt")]
-    React {
-        name: String,
-    },
-
     #[command(visible_alias = "go")]
     Golang {
-        name: String,
-    },
-
-    #[command(visible_alias = "dj")]
-    Django {
         name: String,
     },
 }

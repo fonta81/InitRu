@@ -60,12 +60,10 @@ Uso: InitRu [OPCIONES] [COMANDO]
 Comandos:
   c       Crea un nuevo proyecto en C
   python  Crea un nuevo proyecto en Python
-  django  Crea un nuevo proyecto en Django
   bash    Crea un nuevo proyecto en Bash
   rust    Crea un nuevo proyecto en Rust
   javascript  Crea un nuevo proyecto en JavaScript
   typescript  Crea un nuevo proyecto en TypeScript
-  react   Crea un nuevo proyecto en React (Vite)
   golang  Crea un nuevo proyecto en Go
   help    Muestra este mensaje o la ayuda del subcomando
 
@@ -74,7 +72,8 @@ Opciones:
   -h, --help  Muestra la ayuda
 ```
 
-Alias disponibles: `c`, `py`, `sh`, `rs`, `js`, `ty`, `rt`, `go` y `dj`.
+Alias de comandos: `c`, `py`, `sh`, `rs`, `js`, `ty` y `go`.
+Alias de frameworks: `dj` para `python django` y `rt` para `javascript react`.
 
 ### Ejemplos
 
@@ -130,7 +129,7 @@ Alias disponibles: `c`, `py`, `sh`, `rs`, `js`, `ty`, `rt`, `go` y `dj`.
 
 11. **Crear un proyecto React:**
    ```bash
-   InitRu react mi_app
+   InitRu javascript react mi_app
    ```
 
 12. **Crear un proyecto TypeScript:**
@@ -140,29 +139,29 @@ Alias disponibles: `c`, `py`, `sh`, `rs`, `js`, `ty`, `rt`, `go` y `dj`.
 
 13. **Crear un proyecto React con Git inicializado:**
     ```bash
-    InitRu -g react mi_app
+    InitRu -g javascript react mi_app
     ```
 
 14. **Crear un proyecto Django:**
     ```bash
-    InitRu django mi_sitio
+    InitRu python django mi_sitio
     ```
 
 15. **Crear un proyecto Django con Git inicializado:**
     ```bash
-    InitRu -g django mi_sitio
+    InitRu -g python django mi_sitio
     ```
 
 16. **Consultar la ayuda:**
     ```bash
     InitRu -h
     InitRu python -h
-    InitRu django -h
+    InitRu python django -h
     InitRu bash -h
     InitRu rust -h
     InitRu javascript -h
+    InitRu javascript react -h
     InitRu typescript -h
-    InitRu react -h
     InitRu golang -h
     ```
 
