@@ -24,6 +24,9 @@ InitRu es una herramienta de linea de comandos ligera desarrollada en Rust para 
 - **Soporte para Go:**
   - Crea `src/`, `src/main.go`, `go.sum` e inicializa un modulo de Go.
   - Ejecuta `go mod tidy` y `go fmt ./...`.
+- **Soporte para PHP:**
+  - Crea el directorio `src/` y `src/main.php` con un script "hola mundo".
+  - Solo requiere PHP para ejecutar el script generado; la generacion no usa herramientas externas.
 - **Soporte para Python:**
   - Estructura estandar de directorios y archivos de inicio.
   - Creacion automatica de entorno virtual (`python3 -m venv .venv`).
@@ -65,6 +68,7 @@ Comandos:
   javascript  Crea un nuevo proyecto en JavaScript
   typescript  Crea un nuevo proyecto en TypeScript
   golang  Crea un nuevo proyecto en Go
+  php     Crea un nuevo proyecto en PHP
   help    Muestra este mensaje o la ayuda del subcomando
 
 Opciones:
@@ -72,7 +76,7 @@ Opciones:
   -h, --help  Muestra la ayuda
 ```
 
-Alias de comandos: `c`, `py`, `sh`, `rs`, `js`, `ty` y `go`.
+Alias de comandos: `c`, `py`, `sh`, `rs`, `js`, `ty`, `go` y `ph`.
 Alias de frameworks: `dj` para `python django` y `rt` para `javascript react`.
 
 ### Ejemplos
@@ -152,7 +156,17 @@ Alias de frameworks: `dj` para `python django` y `rt` para `javascript react`.
     InitRu -g python django mi_sitio
     ```
 
-16. **Consultar la ayuda:**
+16. **Crear un proyecto PHP:**
+    ```bash
+    InitRu php mi_sitio
+    ```
+
+17. **Crear un proyecto PHP con Git inicializado:**
+    ```bash
+    InitRu -g php mi_sitio
+    ```
+
+18. **Consultar la ayuda:**
     ```bash
     InitRu -h
     InitRu python -h
@@ -163,6 +177,7 @@ Alias de frameworks: `dj` para `python django` y `rt` para `javascript react`.
     InitRu javascript react -h
     InitRu typescript -h
     InitRu golang -h
+    InitRu php -h
     ```
 
 ---

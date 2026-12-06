@@ -24,6 +24,9 @@ InitRu is a lightweight command-line tool built with Rust designed to automate p
 - **Go Support:**
   - Creates `src/`, `src/main.go`, `go.sum`, and initializes a Go module.
   - Runs `go mod tidy` and `go fmt ./...`.
+- **PHP Support:**
+  - Creates `src/` and `src/main.php` with a "hello world" script.
+  - Requires PHP only to run the generated script; generation uses no external tools.
 - **Python Support:**
   - Standard directory hierarchy and starter files.
   - Automatic virtual environment setup (`python3 -m venv .venv`).
@@ -65,6 +68,7 @@ Commands:
   javascript  Scaffold a JavaScript project
   typescript  Scaffold a TypeScript project
   golang  Scaffold a Go project
+  php     Scaffold a PHP project
   help    Print this message or the help of the given subcommand(s)
 
 Options:
@@ -72,7 +76,7 @@ Options:
   -h, --help  Print help
 ```
 
-Command aliases: `c`, `py`, `sh`, `rs`, `js`, `ty`, and `go`.
+Command aliases: `c`, `py`, `sh`, `rs`, `js`, `ty`, `go`, and `ph`.
 Framework aliases: `dj` for `python django` and `rt` for `javascript react`.
 
 ### Examples
@@ -152,7 +156,17 @@ Framework aliases: `dj` for `python django` and `rt` for `javascript react`.
     InitRu -g python django my_site
     ```
 
-16. **Display help:**
+16. **Create a PHP project:**
+    ```bash
+    InitRu php my_site
+    ```
+
+17. **Create a PHP project with Git initialization:**
+    ```bash
+    InitRu -g php my_site
+    ```
+
+18. **Display help:**
     ```bash
     InitRu -h
     InitRu python -h
@@ -163,6 +177,7 @@ Framework aliases: `dj` for `python django` and `rt` for `javascript react`.
     InitRu javascript react -h
     InitRu typescript -h
     InitRu golang -h
+    InitRu php -h
     ```
 
 ---
