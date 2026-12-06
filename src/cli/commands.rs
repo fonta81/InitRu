@@ -39,4 +39,9 @@ pub(super) enum Commands {
     Golang {
         name: String,
     },
+
+    #[command(visible_alias = "ph")]
+    Php {
+        name: String,
+    },
 }
