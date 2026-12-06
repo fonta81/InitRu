@@ -32,6 +32,8 @@ fn help_lists_commands_and_aliases() {
         "ty",
         "golang",
         "go",
+        "php",
+        "ph",
         "-g",
     ] {
         assert!(

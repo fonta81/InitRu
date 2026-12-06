@@ -80,6 +80,11 @@ pub(super) fn run() {
             name 
             }) => make::golang(&name, cli.git),
 
+    // commands of PHP
+        Some(Commands::Php {
+            name
+            }) => make::php(&name, cli.git),
+
         None => {
             println!("run -h for help");
             Ok(())
