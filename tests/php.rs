@@ -135,6 +135,27 @@ fn php_gitignore_is_optional_and_requires_no_external_commands() {
 }
 
 #[test]
+fn help_lists_php_and_its_alias_without_creating_files() {
+    let temp = TestDir::new();
+    let bin_dir = temp.path().join("bin");
+    fs::create_dir_all(&bin_dir).expect("bin directory should be created");
+
+    let output = run_initru(&["--help"], temp.path(), &bin_dir);
+
+    assert!(output.status.success());
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    assert!(stdout.contains("php"), "help should list php: {stdout}");
+    assert!(
+        stdout.contains("[alias: ph]"),
+        "help should list the ph alias: {stdout}"
+    );
+    let entries = fs::read_dir(temp.path())
+        .expect("temporary directory should be readable")
+        .count();
+    assert_eq!(entries, 1, "help should create no project files");
+}
+
+#[test]
 fn php_reports_git_failure_without_writing_gitignore() {
     let temp = TestDir::new();
     let bin_dir = temp.path().join("bin");

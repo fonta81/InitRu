@@ -33,7 +33,7 @@ fn help_lists_commands_and_aliases() {
         "golang",
         "go",
         "php",
-        "ph",
+        "[alias: ph]",
         "-g",
     ] {
         assert!(
