@@ -85,6 +85,7 @@ pub(super) fn run() {
             name
             }) => make::php(&name, cli.git),
 
+    // None
         None => {
             println!("run -h for help");
             Ok(())
