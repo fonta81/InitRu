@@ -1,6 +1,5 @@
 mod bash;
 mod c;
-mod django;
 mod golang;
 mod javascript;
 mod php;
@@ -11,11 +10,10 @@ mod typescript;
 
 pub use bash::bash;
 pub use c::c;
-pub use django::django;
 pub use golang::golang;
 pub use javascript::javascript;
 pub use php::php;
-pub use python::python;
+pub use python::{django, python};
 pub use react::react;
 pub use rust::rust;
 pub use typescript::typescript;

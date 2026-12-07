@@ -1,4 +1,4 @@
-use crate::utils::general::{crear_archivo, crear_carpeta, inicializar_git, InitError};
+use crate::utils::general::{InitError, crear_archivo, crear_carpeta, inicializar_git};
 
 // PHP
 pub fn php(nombre: &str, git: bool) -> Result<(), InitError> {
