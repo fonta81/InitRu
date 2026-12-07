@@ -1,5 +1,9 @@
 use crate::utils::general::{InitError, crear_archivo, crear_carpeta, inicializar_git};
 
+mod react;
+
+pub use react::react;
+
 // JavaScript
 pub fn javascript(nombre: &str, git: bool) -> Result<(), InitError> {
     // carpeta principal
