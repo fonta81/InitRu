@@ -2,9 +2,10 @@ use crate::utils::general::{
     InitError, crear_archivo, crear_carpeta, ejecutar_comando, inicializar_git,
 };
 
+// django
 mod django;
-
 pub use django::django;
+
 
 // Python
 pub fn python(nombre: &str, git: bool) -> Result<(), InitError> {
