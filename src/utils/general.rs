@@ -89,12 +89,25 @@ pub fn crear_archivo(ruta: &str, nombre: &str, contenido: &str) {
     fs::write(&path, contenido).expect("No se pudo crear el archivo");
 }
 
-/// Ejecuta un comando enm el directorio que se le indique
+/// Ejecuta `comando` con `args` y espera a que termine.
+///
+/// Si se indica `directorio`, el comando se ejecuta con ese directorio como
+/// directorio de trabajo; si es `None`, hereda el del proceso actual. La
+/// salida del comando se envía directamente a la salida estándar y a la
+/// salida de errores del proceso.
+///
+/// # Errors
+///
+/// Devuelve [`InitError::CommandSpawn`] si el proceso no se puede iniciar
+/// (por ejemplo, porque el programa no existe) y
+/// [`InitError::CommandFailed`] si se inicia pero termina con un código de
+/// salida distinto de cero.
 pub fn ejecutar_comando(
     comando: &str,
     args: &[&str],
     directorio: Option<&str>,
 ) -> Result<(), InitError> {
+    // Se convierten a `String` para poder incluirlos en `InitError` si falla.
     let args: Vec<String> = args.iter().map(|arg| (*arg).to_string()).collect();
     let mut cmd = Command::new(comando);
     if let Some(dir) = directorio {
@@ -120,7 +133,13 @@ pub fn ejecutar_comando(
     }
 }
 
-/// inicializa un repositorio git con -q
+/// Inicializa un repositorio Git en `directorio` sin mostrar la salida de
+/// Git (equivale a `git init -q`).
+///
+/// # Errors
+///
+/// Devuelve un [`InitError`] si Git no está instalado o si el comando falla,
+/// por ejemplo porque `directorio` no existe.
 pub fn inicializar_git(directorio: &str) -> Result<(), InitError> {
     ejecutar_comando("git", &["init", directorio, "-q"], None)
 }
