@@ -1,3 +1,6 @@
+//! Utilidades generales para crear proyectos: manejo del sistema de archivos,
+//! ejecución de comandos externos y normalización de nombres.
+
 use std::fmt;
 use std::fs;
 use std::io;
@@ -61,13 +64,26 @@ impl std::error::Error for InitError {
     }
 }
 
-/// Crea una carpeta en la ruta y con el nombre que se le indique
+/// Crea la carpeta `nombre` dentro de `ruta`, incluyendo los directorios
+/// intermedios que falten.
+///
+/// # Panics
+///
+/// Entra en pánico si el sistema no puede crear la carpeta, por ejemplo por
+/// falta de permisos o porque ya existe un archivo con ese nombre.
 pub fn crear_carpeta(ruta: &str, nombre: &str) {
     let path = format!("{}/{}", ruta, nombre);
     fs::create_dir_all(&path).expect("No se pudo crear la carpeta");
 }
 
-/// Crea un archivo en la ruta,nombre y con el contenido que se le indique
+/// Crea (o sobrescribe) el archivo `nombre` dentro de `ruta` con `contenido`.
+///
+/// No crea `ruta`: debe existir antes de llamar a esta función.
+///
+/// # Panics
+///
+/// Entra en pánico si no se puede escribir el archivo, por ejemplo porque
+/// `ruta` no existe o no hay permisos.
 pub fn crear_archivo(ruta: &str, nombre: &str, contenido: &str) {
     let path = format!("{}/{}", ruta, nombre);
     fs::write(&path, contenido).expect("No se pudo crear el archivo");
