@@ -144,7 +144,18 @@ pub fn inicializar_git(directorio: &str) -> Result<(), InitError> {
     ejecutar_comando("git", &["init", directorio, "-q"], None)
 }
 
-/// npm exige nombres en minusculas y sin caracteres especiales
+/// Convierte `nombre` en un nombre de paquete válido para npm.
+///
+/// npm exige nombres en minúsculas y sin caracteres especiales. La
+/// conversión:
+///
+/// 1. pasa todo el texto a minúsculas;
+/// 2. sustituye por `-` cada carácter que no sea alfanumérico ASCII, `-` o
+///    `_`; por tanto, los acentos y símbolos también se sustituyen;
+/// 3. recorta los `-`, `_` y `.` de los extremos;
+/// 4. devuelve `"app"` si el resultado queda vacío.
+///
+/// Por ejemplo, `"Mi Proyecto!"` se convierte en `"mi-proyecto"`.
 pub fn nombre_paquete(nombre: &str) -> String {
     let paquete: String = nombre
         .to_lowercase()
@@ -157,6 +168,7 @@ pub fn nombre_paquete(nombre: &str) -> String {
             }
         })
         .collect();
+    // Sin separadores sobrantes al principio ni al final.
     let paquete = paquete.trim_matches(|c| c == '-' || c == '_' || c == '.');
 
     if paquete.is_empty() {
