@@ -6,22 +6,35 @@ use std::fs;
 use std::io;
 use std::process::{Command, ExitStatus};
 
+/// Errores que pueden producir las utilidades de inicialización de proyectos.
 #[derive(Debug)]
 pub enum InitError {
+    /// Los datos de entrada no son válidos; el mensaje describe el problema.
     Validation(String),
+    /// El proceso externo no se pudo iniciar.
     CommandSpawn {
+        /// Programa que se intentó ejecutar.
         program: String,
+        /// Argumentos con los que se intentó ejecutar.
         args: Vec<String>,
+        /// Error del sistema que impidió iniciar el proceso.
         source: io::Error,
     },
+    /// El proceso externo se inició pero terminó con un código de salida
+    /// distinto de cero.
     CommandFailed {
+        /// Programa que se ejecutó.
         program: String,
+        /// Argumentos con los que se ejecutó.
         args: Vec<String>,
+        /// Estado de salida del proceso.
         status: ExitStatus,
     },
 }
 
 impl fmt::Display for InitError {
+    /// Escribe el mensaje de error, incluyendo el programa y sus argumentos
+    /// cuando el fallo proviene de un comando externo.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Validation(message) => write!(f, "{message}"),
@@ -56,6 +69,7 @@ impl fmt::Display for InitError {
 }
 
 impl std::error::Error for InitError {
+    /// Devuelve el error del sistema que impidió iniciar el proceso, si lo hay.
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::CommandSpawn { source, .. } => Some(source),
